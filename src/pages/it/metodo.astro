@@ -17,8 +17,8 @@ const ristoro = K.EVENTI.filter((e) => e.r === 'lom' && e.ris).length;
 const ultimo = K.EVENTI.reduce((m, e) => (e.al > m ? e.al : m), K.OGGI);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Metodo', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Metodo', path }])]} breadcrumbs={[{ label: 'Metodo' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Come leggiamo i calendari delle sagre</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Come leggiamo i calendari delle sagre</h1>
     <p>Ecco come leggiamo i calendari delle sagre. Il calendario contiene {tot} sagre, fiere, feste e mercatini con date dal {K.dl(K.OGGI, lang, false)} al {K.dl(ultimo, lang, false)}. Vengono tutti da file pubblicati dalle Regioni in formato aperto, scaricati e letti il {K.dl(K.LETTO_IL, lang, false)}. Nessun evento è scritto a mano e nessuno viene da altri siti di sagre.</p>
 
     <h2>Come leggiamo i calendari delle sagre, fonte per fonte</h2>

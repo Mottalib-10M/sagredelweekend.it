@@ -13,8 +13,8 @@ const description = 'Who publishes Sagre del Weekend: Radif Partners, an indepen
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">About</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>About</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why this site exists</h2>
     <p>On a Friday evening you look for a sagra for Sunday and find lists copied from one year to the next, events that are already over and pages full of adverts. Meanwhile Italian regions publish official calendars that hardly anyone reads, because they are files to download. Here those files become a search: pick the weekend and the area, and see what is on, with the source of every line.</p>

@@ -8,8 +8,8 @@ const lang = 'it';
 const description = 'Scrivi all’editore di Sagre del Weekend: una data o un luogo sbagliati, una sagra annullata, un file regionale nuovo da leggere, oppure inserire la ricerca nel tuo sito.';
 ---
 <PageLayout title={`Contatti – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contatti', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contatti' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Contatti</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contatti</h1>
     <p>Un solo indirizzo, letto ogni settimana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Non c’è una linea telefonica: il sito non vende nulla e non richiama nessuno.</p>
     <h2>Una data o un luogo sembrano sbagliati</h2>
     <p>Indica la pagina, il nome della sagra e, se puoi, il link al sito del Comune o della Pro Loco che riporta la data giusta. Verifichiamo e correggiamo.</p>

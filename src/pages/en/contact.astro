@@ -8,8 +8,8 @@ const lang = 'en';
 const description = 'Write to the publisher of Sagre del Weekend: a wrong date or place, a cancelled sagra, a new regional file to read, or adding the search to your own website.';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no phone line: the site sells nothing and calls no one back.</p>
     <h2>A date or place looks wrong</h2>
     <p>Give the page, the name of the sagra and, if you can, a link to the town’s or Pro Loco’s website showing the right date. We check and correct.</p>

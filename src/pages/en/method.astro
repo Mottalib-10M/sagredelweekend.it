@@ -17,8 +17,8 @@ const ristoro = K.EVENTI.filter((e) => e.r === 'lom' && e.ris).length;
 const ultimo = K.EVENTI.reduce((m, e) => (e.al > m ? e.al : m), K.OGGI);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Method', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">How we read Italy’s sagre calendars</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>How we read Italy’s sagre calendars</h1>
     <p>This is how we read the sagre calendars of Italy’s regions. The calendar holds {tot} sagre (local food festivals), fairs, village feasts and markets dated from {K.dl(K.OGGI, lang, false)} to {K.dl(ultimo, lang, false)}. All of them come from files that Italian regions publish as open data, downloaded and read on {K.dl(K.LETTO_IL, lang, false)}. No event is typed by hand and none is taken from other festival websites.</p>
 
     <h2>Sagre calendars in Italy, source by source</h2>

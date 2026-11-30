@@ -11,7 +11,7 @@ const items = [
 ];
 ---
 <PageLayout title="Embed the Italian sagre search on your website for free" description="The sagre-this-weekend search and the open-Christmas-market tool, free to embed with an iframe: paste the code once and the data stay those of the regional files." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Embed the sagre search</h1>
     <p class="mt-3 text-lg text-navy-700">For Pro Loco associations, local papers and tourist offices: paste the code once, every new reading of the regional files arrives by itself.</p>
   </header>

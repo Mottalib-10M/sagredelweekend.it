@@ -11,7 +11,7 @@ const items = [
 ];
 ---
 <PageLayout title="Sagre e mercatini da incorporare gratis nel tuo sito" description="La ricerca delle sagre del weekend e lo strumento dei mercatini di Natale aperti, da incorporare gratis con un iframe: copi il codice una volta, i dati restano quelli regionali." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Incorpora la ricerca delle sagre</h1>
     <p class="mt-3 text-lg text-navy-700">Per Pro Loco, giornali locali e uffici turistici: copi il codice una volta, ogni nuova lettura dei file regionali arriva da sola.</p>
   </header>

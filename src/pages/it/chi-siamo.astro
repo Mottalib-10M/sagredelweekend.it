@@ -13,8 +13,8 @@ const description = 'Chi pubblica Sagre del Weekend: Radif Partners, editore ind
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Chi siamo', path }])]} breadcrumbs={[{ label: 'Chi siamo' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Chi siamo</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Chi siamo</h1>
     <p>{AUTHOR_DESC.it}</p>
     <h2>Perché esiste questo sito</h2>
     <p>Il venerdì sera si cerca una sagra per la domenica e si trovano liste copiate da un anno all’altro, eventi già passati e pagine piene di pubblicità. Intanto le Regioni pubblicano calendari ufficiali, che quasi nessuno legge perché sono file da scaricare. Qui quei file diventano una ricerca: scegli il weekend e la zona, e vedi che cosa c’è, con la fonte di ogni riga.</p>
