@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, CONTENU_MAJ, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'it';
 const title = `Informativa privacy – ${SITE_NAMES[lang]}`;
@@ -47,6 +47,6 @@ const description = GA4_ID ? 'Misurazione del pubblico con Google Analytics, con
     <p>Puoi presentare reclamo all’autorità di controllo dell’editore: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>), oppure a quella del paese in cui vivi; in Italia è il Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="nofollow noopener" target="_blank">garanteprivacy.it</a>).</p>
     <h2>7. Nessuna decisione automatizzata</h2>
     <p>Il risultato di una ricerca è un elenco prodotto su tua richiesta, dalle tue scelte, nel tuo browser. Non ha effetti giuridici e non è una decisione automatizzata ai sensi dell’articolo 22 del GDPR. Non viene fatta alcuna profilazione.</p>
-    <p>Vedi anche la pagina <a href={route('cookies', lang)}>cookie</a>. Ultimo aggiornamento: {LAST_UPDATED}.</p>
+    <p>Vedi anche la pagina <a href={route('cookies', lang)}>cookie</a>. Ultimo aggiornamento: {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

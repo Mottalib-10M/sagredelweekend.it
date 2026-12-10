@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, CONTENU_MAJ, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'it';
 ---
@@ -26,6 +26,6 @@ const lang = 'it';
     <h2>Dati personali e cookie</h2>
     {GA4_ID ? (<p>Ciò che scegli nella ricerca resta nel tuo browser. Il sito deposita i cookie di misurazione del pubblico di Google Analytics (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, 13 mesi al massimo), senza pubblicità{CLARITY_ID && '; la stabilità delle pagine è controllata con Microsoft Clarity, senza cookie'}. Dettagli, base giuridica e opposizione: <a href={route('privacy', lang)}>informativa privacy</a> e pagina <a href={route('cookies', lang)}>cookie</a>.</p>) : (<p>Ciò che scegli nella ricerca resta nel tuo browser e il sito non deposita cookie{CLARITY_ID && '; la stabilità delle pagine è controllata in forma anonima con Microsoft Clarity, senza cookie'}. Vedi l’<a href={route('privacy', lang)}>informativa privacy</a> e la pagina <a href={route('cookies', lang)}>cookie</a>.</p>)}
     <h2>Segnalazioni</h2><p>Contenuti illeciti: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, con l’indirizzo della pagina e il motivo.</p>
-    <h2>Legge applicabile</h2><p>Legge francese, essendo l’editore stabilito in Francia, fatti salvi i diritti inderogabili del consumatore del paese di residenza. In mancanza di accordo, sono competenti i tribunali di {LEGAL.jurisdiction}. Aggiornamento: {LAST_UPDATED}.</p>
+    <h2>Legge applicabile</h2><p>Legge francese, essendo l’editore stabilito in Francia, fatti salvi i diritti inderogabili del consumatore del paese di residenza. In mancanza di accordo, sono competenti i tribunali di {LEGAL.jurisdiction}. Aggiornamento: {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

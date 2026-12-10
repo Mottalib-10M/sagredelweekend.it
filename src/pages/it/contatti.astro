@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, CONTENU_MAJ, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { contactPageSchema } from '../../lib/seo';
 const lang = 'it';
@@ -21,6 +21,6 @@ const description = 'Scrivi all’editore di Sagre del Weekend: una data o un lu
     <p>Nessuna inserzione a pagamento, nessuna vendita di biglietti, nessuna prenotazione.</p>
     <h2>Editore</h2>
     <LegalIdentity lang={lang} />
-    <p>{AUTHOR_NAME} è responsabile dei contenuti di {SITE_NAMES[lang]}; i dati completi sono nelle <a href={route('terms', lang)}>note legali</a>. Pagina rivista il {LAST_UPDATED}.</p>
+    <p>{AUTHOR_NAME} è responsabile dei contenuti di {SITE_NAMES[lang]}; i dati completi sono nelle <a href={route('terms', lang)}>note legali</a>. Pagina rivista il {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

@@ -26,14 +26,19 @@ URL = {
 }
 
 def curl(url, out):
-  subprocess.run(['curl', '-sL', '-m', '300', '-o', out, url], check=True)
+  subprocess.run(['curl', '-fsSL', '-m', '300', '-o', out, url], check=True)  # -f : un 4xx/5xx lève une erreur au lieu d'écrire la page HTML
 
 LETTO = os.environ.get('LETTO_IL') or dt.date.today().isoformat()
 if '--scarica' in sys.argv:
   os.makedirs(RAW, exist_ok=True)
   curl(URL['lom'], f'{RAW}/lombardia.csv')
   curl(URL['pug'], f'{RAW}/puglia.csv')
-  for p, f in ((1, 'er.json'), (2, 'er-2.json'), (3, 'er-3.json')): curl(URL['er'].format(p=p), f'{RAW}/{f}')
+  # Emilia-Romagna facoltativa : il file è ritirato (HTTP 410) dal 2026-11-20, senza sostituto nel catalogo regionale.
+  for p, f in ((1, 'er.json'), (2, 'er-2.json'), (3, 'er-3.json')):
+    try: curl(URL['er'].format(p=p), f'{RAW}/{f}')
+    except subprocess.CalledProcessError:
+      if os.path.exists(f'{RAW}/{f}'): os.remove(f'{RAW}/{f}')
+      break
   y = int(LETTO[:4])
   for p in range(1, 9):
     curl(URL['odh'].format(p=p, d=LETTO, e=f'{y + 1}-12-31'), f'{RAW}/odh-{p}.json')
@@ -60,7 +65,7 @@ def comune(s):
 
 NATALE = re.compile(r'natal|christkind|weihnacht|advent|avvento', re.I)
 MERCATO = re.compile(r'mercat|markt|market|bancarell', re.I)
-ESCLUDI = re.compile(r'\b(santa messa|messa|concert|konzert|gospel|escursion|wander|ciaspol|corso\b|workshop|laborator|conferenz|vortrag|lettura|teatro|theater|kino|film|mostra|ausstellung|visita guidata|führung|gara|lauf\b|run\b|race|torneo|yoga|meditazion|tour\b|ski\b|sci\b|slalom|biathlon)', re.I)
+ESCLUDI = re.compile(r'\b(inaugurazion|stand gastronom|santa messa|messa|concert|konzert|gospel|escursion|wander|ciaspol|corso\b|workshop|laborator|conferenz|vortrag|lettura|teatro|theater|kino|film|mostra|ausstellung|visita guidata|führung|gara|lauf\b|run\b|race|torneo|yoga|meditazion|tour\b|ski\b|sci\b|slalom|biathlon)', re.I)
 FESTA = re.compile(r'sagra|sagre|festa|feste|fest\b|festl|törggel|torggel|kirchtag|degust|gastronom|castagn|kastanien|vino|wein|speck|formagg|käse|krampus|perchten|capodanno|silvester|carneval|fasching|fiera|fiere|polenta|tortell|tartufo|olio|salam|zampone|cotechino|bollito|gnocc|panettone|torrone|mostarda|zucca|cioccolat|birra|bier', re.I)
 
 def tipo_da_nome(nome, base=None):
@@ -148,7 +153,15 @@ for i in odh:
 # --- Emilia-Romagna (CC BY 4.0) ----------------------------------------------------------------
 er = []
 for f in sorted(glob.glob(f'{RAW}/er*.json')):
-  er += json.load(open(f))['data']
+  try: er += json.load(open(f))['data']
+  except (ValueError, KeyError, TypeError): pass  # page d'erreur HTML ou format inattendu : fichier ignoré
+EVENTI_JSON = os.path.join(SITE, 'src', 'data', 'eventi.json')
+VECCHI = json.load(open(EVENTI_JSON))['eventi'] if os.path.exists(EVENTI_JSON) else []
+ER_STATO = None
+if not er:
+  # File ER assente : on garde les événements ER de la dernière lecture réussie, encore à venir (fiches restées justes).
+  ER_STATO = 'file regionale ritirato (HTTP 410) dal 2026-11-20 ; eventi letti il 2026-11-19, tenuti fino alla loro fine'
+  ev += [e for e in VECCHI if e.get('src') == 'er' and e['al'] >= OGGI and e['dal'] <= FINE]
 ER_PROV = {'Bologna': 'BO', 'Ferrara': 'FE', 'Forlì-Cesena': 'FC', 'Forli-Cesena': 'FC', 'Modena': 'MO', 'Parma': 'PR', 'Piacenza': 'PC', 'Ravenna': 'RA', 'Reggio Emilia': 'RE', "Reggio nell'Emilia": 'RE', 'Rimini': 'RN'}
 for x in er:
   cats = ' '.join(c.get('name', '') for c in (x.get('category') or []))
@@ -196,13 +209,13 @@ for e in sorted(ev, key=lambda e: (e['dal'], e['al'], e['r'], e['c'], e['n'])):
   if ch in chiavi: continue
   chiavi.add(ch)
   uniq.append({k: v for k, v in e.items() if v not in (None, '', [])})
-out = os.path.join(SITE, 'src', 'data', 'eventi.json')
+out = EVENTI_JSON
 json.dump({'letto_il': LETTO, 'eventi': uniq}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print(len(uniq), 'eventi ;', Counter(e['r'] for e in uniq), Counter(e['t'] for e in uniq))
 lom_meta = {'righe': len(lom), 'sagre': sum(1 for x in lom if x['TIPO'].strip() == 'Sagra'), 'fiere': sum(1 for x in lom if x['TIPO'].strip() == 'Fiera'),
             'anno_dopo': sum(1 for x in lom if x['ANNO'].strip() == str(int(OGGI[:4]) + 1))}
-json.dump({'letto_il': LETTO, 'lom': lom_meta, 'odh_schede': len(visti), 'er_schede': len(er)}, open(os.path.join(SITE, 'src', 'data', 'fonti-lette.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump({'letto_il': LETTO, 'lom': lom_meta, 'odh_schede': len(visti), 'er_schede': len(er), **({'er_stato': ER_STATO} if ER_STATO else {})}, open(os.path.join(SITE, 'src', 'data', 'fonti-lette.json'), 'w'), ensure_ascii=False, indent=1)
 
 # --- Città di riferimento per « vicino a » : mediana delle coordinate di TUTTE le righe dei file regionali
 #     (anche passate) che portano quel comune. Nessuna base esterna.
@@ -230,10 +243,13 @@ for x in er:
 for x in csv.DictReader(open(f'{RAW}/puglia.csv', encoding='utf-8', errors='replace')):
   add(('pug', x['comune'].strip()), x['latitudine'], x['longitudine'])
 citta = []
+VECCHIE = {(c['r'], c['n']): c for c in json.load(open(os.path.join(SITE, 'src', 'data', 'citta.json')))} if os.path.exists(os.path.join(SITE, 'src', 'data', 'citta.json')) else {}
 for r, nomi in CITTA.items():
   for n in nomi:
     p = pts.get((r, n))
-    if not p or len(p) < 2: continue
+    if not p or len(p) < 2:
+      if (r, n) in VECCHIE: citta.append(VECCHIE[(r, n)])  # ville absente des fichiers du jour (ER retiré) : coordonnées gardées
+      continue
     citta.append({'n': n, 'r': r, 'lat': round(statistics.median(a for a, _ in p), 4), 'lon': round(statistics.median(b for _, b in p), 4), 'righe': len(p)})
 json.dump(citta, open(os.path.join(SITE, 'src', 'data', 'citta.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(citta), 'città', [c['n'] for c in citta])

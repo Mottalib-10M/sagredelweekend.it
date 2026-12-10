@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, CONTENU_MAJ, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'it';
 const title = `Cookie – ${SITE_NAMES[lang]}`;
@@ -28,6 +28,6 @@ const description = GA4_ID ? 'Solo i cookie di misurazione del pubblico di Googl
     {CLARITY_ID && (<><h2>Microsoft Clarity, senza cookie</h2><p>La stabilità delle pagine è controllata con Microsoft Clarity in modalità senza cookie: Clarity non deposita cookie, ogni pagina vista riceve un identificativo usato una sola volta, e il testo delle pagine e i tuoi inserimenti sono mascherati. Bloccare <code>clarity.ms</code> lo disattiva.</p></>)}
     <h2>Ciò che scrivi</h2>
     <p>I calcoli si fanno nel tuo browser: ciò che inserisci non viene inviato a nessun server e sparisce quando chiudi la pagina.</p>
-    <p>Domande: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Ultimo aggiornamento: {LAST_UPDATED}.</p>
+    <p>Domande: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Ultimo aggiornamento: {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

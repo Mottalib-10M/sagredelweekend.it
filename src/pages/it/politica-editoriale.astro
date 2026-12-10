@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, CONTENU_MAJ, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'it';
 ---
@@ -21,6 +21,6 @@ const lang = 'it';
     <h2>Gestione degli errori</h2>
     <ol><li>Verifica sulla fonte regionale e sul sito del Comune.</li><li>Scheda corretta o tolta, regola di filtro aggiornata se serve.</li><li>Nuova data di lettura sulle pagine interessate.</li></ol>
     <h2>Indipendenza</h2><p>Nessun denaro da Pro Loco, Comuni o organizzatori. Nessuna inserzione a pagamento, nessun link di affiliazione, nessun modulo di raccolta contatti.</p>
-    <p>Vedi anche il <a href={route('method', lang)}>metodo</a>. Versione: {LAST_UPDATED}.</p>
+    <p>Vedi anche il <a href={route('method', lang)}>metodo</a>. Versione: {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

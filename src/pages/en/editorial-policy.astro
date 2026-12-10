@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, CONTENU_MAJ, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
@@ -21,6 +21,6 @@ const lang = 'en';
     <h2>Handling errors</h2>
     <ol><li>Check against the regional source and the town’s website.</li><li>Listing corrected or removed, filter rule updated if needed.</li><li>New reading date on the pages concerned.</li></ol>
     <h2>Independence</h2><p>No money from Pro Loco associations, towns or organisers. No paid listings, no affiliate links, no lead forms.</p>
-    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>

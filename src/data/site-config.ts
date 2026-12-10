@@ -1,4 +1,6 @@
 /** Configuration centrale du site (générée par new-site.py). */
+import DATE_MAJ from './date-maj.json';
+import FONTI from './fonti-lette.json';
 export const SITE_URL = "https://sagredelweekend.it";
 export const SITE_NAMES: Record<string, string> = {"it": "Sagre del Weekend", "en": "Sagre del Weekend"};
 // Partie du nom affichée en couleur dans l'en-tête (RECETTE §10.3), « » pour aucune.
@@ -12,7 +14,10 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date du dernier changement du contenu rédigé (git, scripts/date-maj.mjs) : pages légales, contact, politique. */
+export { date as CONTENU_MAJ } from './date-maj.json';
+/** Date affichée « aggiornato il » : la dernière lecture réussie des fichiers régionaux, ou un changement de texte plus récent. */
+export const LAST_UPDATED: string = FONTI.letto_il > DATE_MAJ.date ? FONTI.letto_il : DATE_MAJ.date;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"it": "Editore indipendente di un calendario di sagre, fiere e mercatini di Natale costruito sugli open data delle Regioni: Lombardia, Alto Adige, Emilia-Romagna e Puglia, con la fonte e la data su ogni scheda", "en": "Independent publisher of a calendar of Italian food festivals (sagre), fairs and Christmas markets built on regional open data from Lombardy, South Tyrol, Emilia-Romagna and Apulia, with the source and date on every listing"};
 export const AUTHOR_DESC: Record<string, string> = {"it": "Radif Partners scarica gli open data pubblicati dalle Regioni: il calendario delle sagre e fiere che i Comuni lombardi devono comunicare alla Regione (legge regionale 6/2010, licenza CC0), gli eventi dell’Alto Adige dell’Open Data Hub (CC0) e quelli di Emilia-Romagna Turismo (CC BY 4.0). Teniamo solo le date a venire, scriviamo su ogni scheda da quale file viene e quando l’abbiamo letto, e calcoliamo nel browser che cosa c’è questo fine settimana vicino a te. Non siamo un Comune né una Pro Loco, non vendiamo visibilità e non chiediamo dati di contatto.", "en": "Radif Partners downloads the open data published by Italian regions: the calendar of sagre and fairs that Lombardy’s municipalities must file with the Region (regional law 6/2010, CC0 licence), South Tyrol’s events from the Open Data Hub (CC0) and Emilia-Romagna Tourism’s events (CC BY 4.0). We keep only upcoming dates, write on every listing which file it comes from and when we read it, and work out in your browser what is on this weekend near you. We are not a municipality or a Pro Loco, we sell no visibility and ask for no contact details."};

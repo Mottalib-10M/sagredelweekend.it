@@ -1,11 +1,12 @@
 {
- "letto_il": "2026-11-19",
+ "letto_il": "2026-12-10",
  "lom": {
-  "righe": 3079,
-  "sagre": 2679,
-  "fiere": 400,
-  "anno_dopo": 218
+  "righe": 3310,
+  "sagre": 2878,
+  "fiere": 432,
+  "anno_dopo": 452
  },
- "odh_schede": 2492,
- "er_schede": 126
+ "odh_schede": 2506,
+ "er_schede": 0,
+ "er_stato": "file regionale ritirato (HTTP 410) dal 2026-11-20 ; eventi letti il 2026-11-19, tenuti fino alla loro fine"
 }

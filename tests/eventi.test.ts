@@ -73,7 +73,7 @@ describe('distance et recherche', () => {
     expect(EVENTI.every((e) => !e.g || e.g.every((d) => d >= e.dal && d <= e.al))).toBe(true);
   });
   it('Bolzano déclare la fermeture le 25 décembre', () => {
-    const bz = EVENTI.find((e) => /mercatino di natale di bolzano/i.test(e.n))!;
+    const bz = EVENTI.find((e) => /^mercatino di natale di bolzano/i.test(e.n))!;
     expect(stato(bz, '2026-12-25').aperto).toBe(false);
     expect(stato(bz, '2026-12-24').aperto).toBe(true);
   });

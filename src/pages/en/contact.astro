@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, CONTENU_MAJ, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { contactPageSchema } from '../../lib/seo';
 const lang = 'en';
@@ -19,6 +19,6 @@ const description = 'Write to the publisher of Sagre del Weekend: a wrong date o
     <p>Pro Loco associations, local papers and tourist offices can embed the sagre search and the open-markets tool for free: <a href={route('widget', lang)}>embeddable tools</a>.</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />
-    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details in the <a href={route('terms', lang)}>legal notice</a>. Page reviewed on {LAST_UPDATED}.</p>
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details in the <a href={route('terms', lang)}>legal notice</a>. Page reviewed on {CONTENU_MAJ}.</p>
   </div>
 </PageLayout>
