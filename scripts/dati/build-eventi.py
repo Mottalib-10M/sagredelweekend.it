@@ -19,7 +19,8 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 RAW = ARGS[0] if ARGS else os.path.expanduser('~/Documents/GitHub/reports/niches-2026-11-13/sagre-data')
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = {
-  'lom': 'https://www.dati.lombardia.it/api/views/hs8z-dcey/rows.csv?accessType=DOWNLOAD',
+  # Ancienne adresse api/views/…/rows.csv fermée par la Région (HTTP 410 depuis le 2026-12-16) : même fichier, en-têtes en minuscules, dates ISO.
+  'lom': 'https://www.dati.lombardia.it/resource/hs8z-dcey.csv?$limit=50000',
   'er': 'https://emiliaromagnaturismo.it/opendata/v1/events?page={p}',
   'odh': 'https://tourism.api.opendatahub.com/v1/Event?pagesize=500&pagenumber={p}&begindate={d}&enddate={e}&language=it',
   'pug': 'https://osservatorio.dms.puglia.it/opendata/puglia_eventi_attivita/eventi_attivita.csv',
@@ -31,7 +32,10 @@ def curl(url, out):
 LETTO = os.environ.get('LETTO_IL') or dt.date.today().isoformat()
 if '--scarica' in sys.argv:
   os.makedirs(RAW, exist_ok=True)
-  curl(URL['lom'], f'{RAW}/lombardia.csv')
+  # Lombardia facoltativa come l'Emilia-Romagna : una regione in panne non deve fermare le altre.
+  try: curl(URL['lom'], f'{RAW}/lombardia.csv')
+  except subprocess.CalledProcessError:
+    if os.path.exists(f'{RAW}/lombardia.csv'): os.remove(f'{RAW}/lombardia.csv')
   curl(URL['pug'], f'{RAW}/puglia.csv')
   # Emilia-Romagna facoltativa : il file è ritirato (HTTP 410) dal 2026-11-20, senza sostituto nel catalogo regionale.
   for p, f in ((1, 'er.json'), (2, 'er-2.json'), (3, 'er-3.json')):
@@ -76,8 +80,19 @@ def tipo_da_nome(nome, base=None):
 ev = []
 # --- Lombardia (CC0) -------------------------------------------------------------------------
 def d_it(s):
-  return dt.datetime.strptime(s.strip(), '%d/%m/%Y').date().isoformat()
-lom = list(csv.DictReader(open(f'{RAW}/lombardia.csv', encoding='utf-8')))
+  s = s.strip()
+  if re.match(r'\d{4}-\d{2}-\d{2}', s): return dt.date.fromisoformat(s[:10]).isoformat()  # nuovo indirizzo : 2026-12-19T00:00:00.000
+  return dt.datetime.strptime(s, '%d/%m/%Y').date().isoformat()
+EVENTI_JSON = os.path.join(SITE, 'src', 'data', 'eventi.json')
+VECCHI = json.load(open(EVENTI_JSON))['eventi'] if os.path.exists(EVENTI_JSON) else []
+# Intestazioni normalizzate (ID, DATA_IN, ORA_FINE…) : il vecchio file le aveva in maiuscolo con « ORA FINE », il nuovo in minuscolo.
+LOM_CSV = f'{RAW}/lombardia.csv'
+lom = [{k.strip().upper().replace(' ', '_'): v for k, v in x.items()} for x in csv.DictReader(open(LOM_CSV, encoding='utf-8'))] if os.path.exists(LOM_CSV) else []
+if lom and not {'ID', 'DENOM', 'TIPO', 'DATA_IN', 'DATA_FINE', 'ORA_IN', 'ORA_FINE', 'ANNO', 'PROV', 'COMUNE', 'SOMMINIS', 'NOME_ORG', 'GEO_X', 'GEO_Y'} <= set(lom[0]):
+  sys.exit(f'Lombardia : colonne inattese {sorted(lom[0])}')  # format changé : on s'arrête plutôt que de publier un calendrier vide
+if not lom:
+  # File lombardo non scaricato : si tengono gli eventi lombardi dell'ultima lettura riuscita, ancora a venire.
+  ev += [e for e in VECCHI if e.get('src') == 'lom' and e['al'] >= OGGI and e['dal'] <= FINE]
 for x in lom:
   try: dal, al = d_it(x['DATA_IN']), d_it(x['DATA_FINE'])
   except Exception: continue
@@ -87,7 +102,7 @@ for x in lom:
   t = 'natale' if (NATALE.search(nome) and MERCATO.search(nome)) else base
   try: lat, lon = round(float(x['GEO_Y']), 5), round(float(x['GEO_X']), 5)
   except Exception: lat = lon = None
-  ora = ' – '.join(o for o in (x['ORA_IN'].strip(), x['ORA FINE'].strip()) if o and o != '00:00')
+  ora = ' – '.join(o for o in (x['ORA_IN'].strip(), x['ORA_FINE'].strip()) if o and o != '00:00')
   ev.append({'id': f"lom-{x['ID']}", 'n': nome, 't': t, 'tl': x['TIPO'].strip(), 'dal': dal, 'al': al, 'ora': ora,
              'c': comune(x['COMUNE']), 'p': x['PROV'].strip(), 'r': 'lom', 'lat': lat, 'lon': lon,
              'ris': {'S': True, 'N': False}.get(x['SOMMINIS'].strip()), 'org': x['NOME_ORG'].strip(), 'src': 'lom', 'k': x['ID'].strip()})
@@ -155,8 +170,6 @@ er = []
 for f in sorted(glob.glob(f'{RAW}/er*.json')):
   try: er += json.load(open(f))['data']
   except (ValueError, KeyError, TypeError): pass  # page d'erreur HTML ou format inattendu : fichier ignoré
-EVENTI_JSON = os.path.join(SITE, 'src', 'data', 'eventi.json')
-VECCHI = json.load(open(EVENTI_JSON))['eventi'] if os.path.exists(EVENTI_JSON) else []
 ER_STATO = None
 if not er:
   # File ER assente : on garde les événements ER de la dernière lecture réussie, encore à venir (fiches restées justes).
@@ -213,9 +226,10 @@ out = EVENTI_JSON
 json.dump({'letto_il': LETTO, 'eventi': uniq}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print(len(uniq), 'eventi ;', Counter(e['r'] for e in uniq), Counter(e['t'] for e in uniq))
-lom_meta = {'righe': len(lom), 'sagre': sum(1 for x in lom if x['TIPO'].strip() == 'Sagra'), 'fiere': sum(1 for x in lom if x['TIPO'].strip() == 'Fiera'),
+FONTI_JSON = os.path.join(SITE, 'src', 'data', 'fonti-lette.json')
+lom_meta = json.load(open(FONTI_JSON)).get('lom') if not lom and os.path.exists(FONTI_JSON) else {'righe': len(lom), 'sagre': sum(1 for x in lom if x['TIPO'].strip() == 'Sagra'), 'fiere': sum(1 for x in lom if x['TIPO'].strip() == 'Fiera'),
             'anno_dopo': sum(1 for x in lom if x['ANNO'].strip() == str(int(OGGI[:4]) + 1))}
-json.dump({'letto_il': LETTO, 'lom': lom_meta, 'odh_schede': len(visti), 'er_schede': len(er), **({'er_stato': ER_STATO} if ER_STATO else {})}, open(os.path.join(SITE, 'src', 'data', 'fonti-lette.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump({'letto_il': LETTO, 'lom': lom_meta, 'odh_schede': len(visti), 'er_schede': len(er), **({'er_stato': ER_STATO} if ER_STATO else {})}, open(FONTI_JSON, 'w'), ensure_ascii=False, indent=1)
 
 # --- Città di riferimento per « vicino a » : mediana delle coordinate di TUTTE le righe dei file regionali
 #     (anche passate) che portano quel comune. Nessuna base esterna.

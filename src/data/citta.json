@@ -59,43 +59,43 @@
 "n": "Bolzano",
 "r": "aa",
 "lat": 46.4983,
-"lon": 11.3526,
-"righe": 241
+"lon": 11.3539,
+"righe": 188
 },
 {
 "n": "Merano",
 "r": "aa",
 "lat": 46.6705,
 "lon": 11.1629,
-"righe": 134
+"righe": 115
 },
 {
 "n": "Bressanone",
 "r": "aa",
 "lat": 46.7157,
-"lon": 11.6567,
-"righe": 69
+"lon": 11.6558,
+"righe": 46
 },
 {
 "n": "Brunico",
 "r": "aa",
-"lat": 46.7946,
-"lon": 11.9347,
-"righe": 36
+"lat": 46.7949,
+"lon": 11.9354,
+"righe": 31
 },
 {
 "n": "Vipiteno",
 "r": "aa",
-"lat": 46.8973,
-"lon": 11.4339,
-"righe": 37
+"lat": 46.8988,
+"lon": 11.4316,
+"righe": 25
 },
 {
 "n": "San Candido",
 "r": "aa",
 "lat": 46.7325,
 "lon": 12.2821,
-"righe": 39
+"righe": 35
 },
 {
 "n": "Bologna",
@@ -156,16 +156,16 @@
 {
 "n": "Bari",
 "r": "pug",
-"lat": 41.1218,
-"lon": 16.8706,
-"righe": 284
+"lat": 41.1217,
+"lon": 16.8702,
+"righe": 291
 },
 {
 "n": "Lecce",
 "r": "pug",
 "lat": 40.3497,
 "lon": 18.1688,
-"righe": 315
+"righe": 323
 },
 {
 "n": "Foggia",
@@ -179,13 +179,13 @@
 "r": "pug",
 "lat": 40.4735,
 "lon": 17.235,
-"righe": 160
+"righe": 165
 },
 {
 "n": "Brindisi",
 "r": "pug",
 "lat": 40.6395,
 "lon": 17.945,
-"righe": 117
+"righe": 118
 }
 ]

@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -69,6 +70,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+      # La tâche a échoué 7 jours de suite en silence (16-22 décembre 2026, fichier lombard déplacé) :
+      # un échec ouvre une issue, ou complète celle qui est déjà ouverte.
+      - name: Open an issue when the run fails
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Aggiornamento del calendario fallito" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "Nuovo fallimento il $(date -u +%F): $RUN_URL"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Aggiornamento del calendario fallito" --body "La lettura degli open data o il build è fallito il $(date -u +%F): $RUN_URL. Il sito resta alla versione precedente finché non è corretto."; fi
 
   deploy:
     needs: build

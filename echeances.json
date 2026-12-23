@@ -1,0 +1,5 @@
+[
+  {"page": "/it/mercatini-di-natale-2026/", "chiffre": "Fin de la saison des marchés de Noël (6 janvier 2027) : pages « mercatini » à mettre au passé ou à préparer pour l'édition suivante ; vérifier que le build quotidien passe encore quand les listes de Noël sont vides", "source": "fichiers régionaux (dati.lombardia.it, tourism.api.opendatahub.com)", "relireLe": "2027-01-07"},
+  {"page": "/it/metodo/", "chiffre": "Fichier d'événements d'Émilie-Romagne retiré (HTTP 410 depuis le 2026-11-20, relu le 2026-12-23 : toujours 410) : nouvelle adresse ?", "source": "https://emiliaromagnaturismo.it/opendata/v1/events", "relireLe": "2027-01-15"},
+  {"page": "/it/", "chiffre": "Adresse du fichier lombard « Sagre e fiere su area pubblica » changée le 2026-12-23 (resource/hs8z-dcey.csv, l'ancienne api/views répond 410) : vérifier que la lecture quotidienne passe toujours", "source": "https://www.dati.lombardia.it/resource/hs8z-dcey.csv", "relireLe": "2027-01-15"}
+]
