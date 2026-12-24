@@ -24,7 +24,12 @@ const nomeMese = (ym: string, lang: Lang) => { const s = fmtG(`${ym}-15`, lang, 
 // Les week-ends SUIVANTS : celui-ci est déjà dans l'outil du haut (les testeurs lisaient deux outils identiques).
 const WEEKEND = Array.from({ length: 8 }, (_, i) => weekend(addDays(OGGI, i * 7), 1));
 const letto = (lang: Lang) => (lang === 'it' ? `Calendario dei file regionali letto il ${fmtG(LETTO_IL, lang, { day: 'numeric', month: 'long', year: 'numeric' })}.` : `Calendar from the regional files read on ${fmtG(LETTO_IL, lang, { day: 'numeric', month: 'long', year: 'numeric' })}.`);
-const GIORNI_NATALE = ['2026-11-28', '2026-12-05', '2026-12-08', '2026-12-13', '2026-12-20', '2026-12-24', '2026-12-26', '2026-12-31', '2027-01-06'].filter((d) => d >= OGGI);
+const NATALE_2026 = ['2026-11-28', '2026-12-05', '2026-12-08', '2026-12-13', '2026-12-20', '2026-12-24', '2026-12-26', '2026-12-31', '2027-01-06'].filter((d) => d >= OGGI);
+// Dopo l'Epifania la lista sarebbe vuota (« Esempio: Invalid Date », simulato il 2026-12-24) : si passa ai giorni della stagione seguente,
+// con l'anno nell'etichetta. shortcut: stagione 2027 scritta a mano, da allungare prima del 7 gennaio 2028.
+const NATALE_DOPO = !NATALE_2026.length;
+const GIORNI_NATALE = NATALE_DOPO ? ['2027-11-27', '2027-12-04', '2027-12-08', '2027-12-12', '2027-12-19', '2027-12-24', '2027-12-26', '2027-12-31', '2028-01-06'].filter((d) => d >= OGGI) : NATALE_2026;
+const ANNO_NATALE = NATALE_DOPO ? ({ year: 'numeric' } as const) : {};
 
 const SPECS: Record<string, (lang: Lang) => MiniSpec> = {
   /** Quante sagre in un mese, per regione e tipo. */
@@ -89,9 +94,9 @@ const SPECS: Record<string, (lang: Lang) => MiniSpec> = {
     cta: lang === 'it' ? 'Controlla un mercatino' : 'Check one market',
     inputs: [
       { id: 'reg', label: lang === 'it' ? 'Regione' : 'Region', def: 0, options: regOpts(lang).slice(0, 4) },
-      { id: 'g', label: lang === 'it' ? 'Giorno' : 'Day', def: 2, options: GIORNI_NATALE.map((d, i) => ({ value: String(i), label: fmtG(d, lang, { weekday: 'short', day: 'numeric', month: 'long' }) })) },
+      { id: 'g', label: lang === 'it' ? 'Giorno' : 'Day', def: Math.min(2, Math.max(0, GIORNI_NATALE.length - 1)), options: GIORNI_NATALE.map((d, i) => ({ value: String(i), label: fmtG(d, lang, { weekday: 'short', day: 'numeric', month: 'long', ...ANNO_NATALE }) })) },
     ],
-    exemple: (v) => `${lang === 'it' ? 'Esempio' : 'Example'}: ${fmtG(GIORNI_NATALE[v.g] ?? GIORNI_NATALE[0], lang, { day: 'numeric', month: 'long' })}, ${(REG[v.reg] ? NOME_REGIONE[REG[v.reg] as Regione][lang] : (lang === 'it' ? 'tutte le regioni' : 'all regions'))}`,
+    exemple: (v) => `${lang === 'it' ? 'Esempio' : 'Example'}: ${fmtG(GIORNI_NATALE[v.g] ?? GIORNI_NATALE[0], lang, { day: 'numeric', month: 'long', ...ANNO_NATALE })}, ${(REG[v.reg] ? NOME_REGIONE[REG[v.reg] as Regione][lang] : (lang === 'it' ? 'tutte le regioni' : 'all regions'))}`,
     run: (v) => {
       const d = GIORNI_NATALE[v.g] ?? GIORNI_NATALE[0];
       const r = (REG[v.reg] || undefined) as Regione | undefined;
